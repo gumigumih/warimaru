@@ -4,7 +4,11 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 
-const server = await createServer({ configFile: false, server: { middlewareMode: true }, appType: 'custom' });
+const server = await createServer({
+  configFile: false,
+  server: { middlewareMode: true, ws: false },
+  appType: 'custom',
+});
 try {
   const { allocateAmount, allocateSignedAmount, adjustedAmount, defaultSplitOptions: defaults, parseAmount, settleBalances, roundAmount, decodeOptions } = await server.ssrLoadModule('/src/shared/domain/split.ts');
   const sharedSplit = await server.ssrLoadModule('/src/shared/domain/split.ts');
